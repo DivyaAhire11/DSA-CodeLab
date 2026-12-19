@@ -73,7 +73,7 @@ void infixToPostfix(char infix[])
         }
         else
         {
-            while (!isEmpty() && precedence(peek()) >= precedence(ch)) // pop all operators from stack with higher or equal precedence
+            while (!isEmpty() && precedence(peek()) >= precedence(ch) && !(ch == '^' && peek() == '^')) // pop all operators from stack with higher or equal precedence
                 postfix[j++] = pop();
 
             push(ch);  // Push current operator to stack
@@ -115,11 +115,15 @@ void evaluatePostfix(char postfix[])
                 S[++T] = val1 * val2;
                 break;
             case '/':
+             if(val2 == 0){
+                    printf("Error: Division by zero is not allowed.\n");
+                    return;
+                 }
                 S[++T] = val1 / val2;
                 break;
             case '^':
-                S[++T] = (int)pow(val1, val2);
-                break;
+                 S[++T] = (int)pow(val1, val2);
+                 break;
             }
         }
     }
