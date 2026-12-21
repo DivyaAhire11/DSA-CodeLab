@@ -60,6 +60,12 @@ Contact *minNode(Contact *root)
 
     return root;
 }
+
+//   3 Deletion Cases
+//Node with no children
+//Node with one child
+//Node with two children
+
 Contact *deleteContact(Contact *root, char name[])
 {
     if (root == NULL)
@@ -73,24 +79,25 @@ Contact *deleteContact(Contact *root, char name[])
     else
     {
         Contact *temp;
-        if (root->left == NULL)
+        if (root->left == NULL)   //Node with Right Child
         {
             temp = root->right;
             free(root);
             return temp;
         }
-        else if (root->right == NULL)
+        else if (root->right == NULL)   //Node with Left Child
         {
             temp = root->left;
             free(root);
             return temp;
         }
-        temp = minNode(root->right);
-        strcpy(root->name, temp->name);
+        //Node with 2 Childs
+        temp = minNode(root->right);     //Find the smallest node in the right subtree
+        strcpy(root->name, temp->name);   //copy it name and phone number to root node
         strcpy(root->phone, temp->phone);
-        root->right = deleteContact(root->right, temp->name);
+        root->right = deleteContact(root->right, temp->name);  //Delete the Original Node
     }
-    return root;
+    return root;  // deleted nodes child with its parent
 }
 //Display Contacts(Inorder)
 void displayContact(Contact *root)
